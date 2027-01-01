@@ -100,6 +100,7 @@ jobs:
           cp /tmp/wm-pubspec.yaml pubspec.yaml
           cp /tmp/wm-README.md README.md
           cp /tmp/wm-analysis_options.yaml analysis_options.yaml
+          cp assets/icons/windows/app_icon.ico windows/runner/resources/app_icon.ico
       - run: flutter pub get
       - run: flutter build windows --release
       - name: 打包 zip
@@ -133,10 +134,12 @@ jobs:
           ls -l
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.0
-          name: 威软音乐 v0.1.0 — 夸克网盘串流播放（招募帮测）
+          tag_name: v0.1.1
+          name: 威软音乐 v0.1.1 — 夸克网盘串流播放 · 新 logo（招募帮测）
           body: |
-            威软音乐首版：歌曲存夸克网盘，APP 串流播放，本地只存曲库索引。
+            威软音乐 v0.1.1：三端换 A 声波柱 logo（红底白声波柱）。
+            歌曲存夸克网盘，APP 串流播放，本地只存曲库索引（首版 v0.1.0 功能不变）。
+            原说明：歌曲存夸克网盘，APP 串流播放，本地只存曲库索引。
             功能：夸克 Cookie 登录、选文件夹扫曲库、串流播放拖进度、上下首/播放模式/队列、安卓后台与锁屏、歌词同步、深色/浅色/跟随系统。
             如实说明：夸克真实登录/扫描/直链串流尚未真机验证，招募帮测；鸿蒙为骨架未编译。
             用法：夸克建「我的音乐」文件夹上传歌曲，APP 设置页按步骤粘贴自己的 Cookie（不要发给任何人），选文件夹扫描后点播。
