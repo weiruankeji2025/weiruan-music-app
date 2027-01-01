@@ -16,7 +16,11 @@ import '../sources/music_source.dart';
 class PlayerController extends ChangeNotifier {
   PlayerController(this._source);
   final MusicSource _source;
-  final AudioPlayer player = AudioPlayer();
+  // useProxyForRequestHeaders:false 走平台原生请求头（安卓 ExoPlayer
+  // DefaultHttpDataSource）。默认 true 时 just_audio 在本机起明文 HTTP
+  // 代理转发带头请求，安卓默认禁明文流量，代理被系统拦截，
+  // 真机报 (0) Source error、进度 0:00（v0.1.1 guo 实测）。
+  final AudioPlayer player = AudioPlayer(useProxyForRequestHeaders: false);
   final _random = Random();
 
   List<Track> queue = [];
