@@ -164,7 +164,7 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
           const SizedBox(height: 24),
           const Text(
-            '威软音乐 v0.1.0\n歌曲只存在你的夸克网盘，本地只缓存曲库索引。',
+            '威软音乐 v0.1.1\n歌曲只存在你的夸克网盘，本地只缓存曲库索引。',
             style: TextStyle(color: Colors.grey),
           ),
         ],
