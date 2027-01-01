@@ -49,6 +49,25 @@ for kt in pathlib.Path("android/app/src/main/kotlin").rglob("MainActivity.kt"):
     ).replace(": FlutterActivity()", ": AudioServiceActivity()")
     kt.write_text(src)
     print("patched", kt)
+# 网络安全配置：仅放行 localhost 明文（just_audio 本地代理兜底），
+# 夸克直链仍走 HTTPS，不全开 usesCleartextTraffic。
+xml_dir = pathlib.Path("android/app/src/main/res/xml")
+xml_dir.mkdir(parents=True, exist_ok=True)
+(xml_dir / "network_security_config.xml").write_text(
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<network-security-config>\n'
+    '    <domain-config cleartextTrafficPermitted="true">\n'
+    '        <domain includeSubdomains="false">localhost</domain>\n'
+    '        <domain includeSubdomains="false">127.0.0.1</domain>\n'
+    '    </domain-config>\n'
+    '    <base-config cleartextTrafficPermitted="false"/>\n'
+    '</network-security-config>\n')
+mtext = manifest.read_text()
+if "networkSecurityConfig" not in mtext:
+    mtext = mtext.replace("<application",
+        '<application android:networkSecurityConfig="@xml/network_security_config"', 1)
+    manifest.write_text(mtext)
+print("network security config patched")
 print("manifest patched")
 
 # 启动图标：把 assets/icons/android 的 mipmap 覆盖进脚手架 res，
