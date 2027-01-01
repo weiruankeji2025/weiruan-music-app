@@ -8,35 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip source package into repository root
+      - name: Extract build.yml as text file
         run: |
           set -eux
           mkdir -p /tmp/src
           unzip -q weiruan-music-app-v0.1.0-src.zip -d /tmp/src
-          rm -rf /tmp/src/__MACOSX
-          find /tmp/src -name .DS_Store -delete
-          find /tmp/src -type f | sort
-          root=/tmp/src
-          entries=$(find /tmp/src -mindepth 1 -maxdepth 1 | wc -l)
-          if [ "$entries" -eq 1 ] && [ ! -e /tmp/src/.github/workflows/build.yml ]; then
-            single=$(find /tmp/src -mindepth 1 -maxdepth 1)
-            if [ -d "$single" ] && [ -e "$single/.github/workflows/build.yml" ]; then
-              root="$single"
-            fi
-          fi
-          echo "ROOT=$root"
-          count=$(find "$root" -type f | wc -l)
-          echo "FILE_COUNT=$count"
-          test "$count" -eq 57
-          test -e "$root/.github/workflows/build.yml"
-          echo "=====BUILD_YML_BEGIN====="
-          cat "$root/.github/workflows/build.yml"
-          echo "=====BUILD_YML_END====="
-          cp -a "$root"/. .
-          rm -f weiruan-music-app-v0.1.0-src.zip .github/workflows/build.yml
-          find . -path ./.git -prune -o -type f -print | sort
+          src=$(find /tmp/src -path '*/.github/workflows/build.yml' | head -n 1)
+          test -n "$src"
+          cp "$src" build-workflow.txt
+          rm -f weiruan-music-app-v0.1.0-src.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "威软音乐 v0.1.0 源码（build.yml 随后单独添加）"
+          git commit -m "提取 build.yml 待改名"
           git push
