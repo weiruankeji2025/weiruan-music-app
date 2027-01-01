@@ -29,11 +29,14 @@ jobs:
           echo "FILE_COUNT=$count"
           test "$count" -eq 57
           test -e "$root/.github/workflows/build.yml"
+          echo "=====BUILD_YML_BEGIN====="
+          cat "$root/.github/workflows/build.yml"
+          echo "=====BUILD_YML_END====="
           cp -a "$root"/. .
-          rm -f weiruan-music-app-v0.1.0-src.zip .github/workflows/bootstrap-unzip.yml
+          rm -f weiruan-music-app-v0.1.0-src.zip .github/workflows/build.yml
           find . -path ./.git -prune -o -type f -print | sort
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "威软音乐 v0.1.0 源码（57 文件）"
+          git commit -m "威软音乐 v0.1.0 源码（build.yml 随后单独添加）"
           git push
