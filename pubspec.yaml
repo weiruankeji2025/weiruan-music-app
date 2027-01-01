@@ -21,6 +21,7 @@ dependencies:
   flutter_secure_storage: ^9.2.4
   # 安卓 13+ 通知栏播放控制需运行时通知权限。
   permission_handler: ^11.3.1
+  provider: ^6.1.2
 
 dev_dependencies:
   flutter_test:
