@@ -1,5 +1,17 @@
 # 更新日志
 
+## v0.1.2（2027-01-01）
+
+- 修复安卓真机播放失败：Cookie 登录、扫描出歌正常，点播报
+  「(0) Source error」、进度 0:00/0:00（guo 真机实测）。
+  根因：just_audio 默认把带请求头（Cookie/Referer/UA）的播放
+  经本机明文 HTTP 代理转发，安卓默认禁止明文流量，代理请求
+  被系统拦截；夸克直链与请求头本身无误。
+- 修法：AudioPlayer 关闭代理请求头、改走平台原生请求头
+  （安卓 ExoPlayer）；AndroidManifest 注入 networkSecurityConfig，
+  仅放行 localhost/127.0.0.1 明文兜底，直链仍 HTTPS。
+- 待真机复测：点播出声、拖进度、切歌、后台锁屏。
+
 ## v0.1.1（2027-01-01）
 
 - 三端换 A 声波柱 logo（红底白声波柱，用户拍板）：安卓 mipmap
