@@ -1,7 +1,7 @@
 name: weiruan_music
 description: "威软音乐 — 歌曲存夸克网盘，串流播放（Windows/安卓/鸿蒙）"
 publish_to: "none"
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.5.0
