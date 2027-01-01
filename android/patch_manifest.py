@@ -50,3 +50,41 @@ for kt in pathlib.Path("android/app/src/main/kotlin").rglob("MainActivity.kt"):
     kt.write_text(src)
     print("patched", kt)
 print("manifest patched")
+
+# 启动图标：把 assets/icons/android 的 mipmap 覆盖进脚手架 res，
+# 并写自适应图标 anydpi-v26 xml + 背景色（A 声波柱 logo，v0.1.1）
+import shutil
+src_icons = pathlib.Path("assets/icons/android")
+res = pathlib.Path("android/app/src/main/res")
+if src_icons.exists():
+    for d in src_icons.glob("mipmap-*"):
+        dst = res / d.name
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in d.glob("*.png"):
+            shutil.copyfile(f, dst / f.name)
+    bg = (src_icons / "ic_launcher_background.txt").read_text().strip()
+    values = res / "values"
+    values.mkdir(parents=True, exist_ok=True)
+    (values / "ic_launcher_background.xml").write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+        f'    <color name="ic_launcher_background">{bg}</color>\n</resources>\n')
+    anydpi = res / "mipmap-anydpi-v26"
+    anydpi.mkdir(parents=True, exist_ok=True)
+    adaptive = ('<?xml version="1.0" encoding="utf-8"?>\n'
+        '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
+        '    <background android:drawable="@color/ic_launcher_background"/>\n'
+        '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
+        '</adaptive-icon>\n')
+    (anydpi / "ic_launcher.xml").write_text(adaptive)
+    (anydpi / "ic_launcher_round.xml").write_text(adaptive)
+    print("launcher icons patched, bg", bg)
+    # 圆形图标属性（脚手架默认只有 android:icon）
+    mtext = manifest.read_text()
+    if "roundIcon" not in mtext and 'android:icon="@mipmap/ic_launcher"' in mtext:
+        mtext = mtext.replace('android:icon="@mipmap/ic_launcher"',
+            'android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"', 1)
+        manifest.write_text(mtext)
+        print("roundIcon patched")
+
+else:
+    print("WARN assets/icons/android missing, icons not patched")
